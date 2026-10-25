@@ -2483,8 +2483,13 @@ use sdroxide_types::{
 /// `PerseusConfig` on the end has nowhere to put it and reads the tail of every
 /// one of those messages out of step. `PROTO_VERSION` 304 → 305,
 /// `VERSION_BYTE` 0x7C → 0x7D.
-pub const PROTO_VERSION: u16 = 307;
-const VERSION_BYTE: u8 = 0x7F;
+/// v308: **PlutoSDR RX2 as a second aerial or PureSignal feedback.**
+/// `PlutoConfig` gains `aux` on its tail, the same block a LimeSDR's second
+/// chain uses. The radio configuration crosses whole in both a command and an
+/// event, so this is a positional break.
+/// `PROTO_VERSION` 307 → 308, `VERSION_BYTE` 0x7F → 0x80.
+pub const PROTO_VERSION: u16 = 308;
+const VERSION_BYTE: u8 = 0x80;
 
 #[derive(Debug, thiserror::Error)]
 pub enum ProtoError {
