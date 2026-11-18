@@ -2483,8 +2483,14 @@ use sdroxide_types::{
 /// `PerseusConfig` on the end has nowhere to put it and reads the tail of every
 /// one of those messages out of step. `PROTO_VERSION` 304 → 305,
 /// `VERSION_BYTE` 0x7C → 0x7D.
-pub const PROTO_VERSION: u16 = 307;
-const VERSION_BYTE: u8 = 0x7F;
+/// v308: **two-tone TUNE test signal.** `TxState` gains `two_tone` at its
+/// tail, and `Command` gains `SetTuneTwoTone(bool)` after its last variant.
+/// Keyed and levelled exactly as TUNE is; this only chooses the waveform.
+/// `TxState` rides `RadioState` whole, so a v307 peer reads the extra byte as
+/// the start of the next field and fails to decode every state.
+/// `PROTO_VERSION` 307 → 308, `VERSION_BYTE` 0x7F → 0x80.
+pub const PROTO_VERSION: u16 = 308;
+const VERSION_BYTE: u8 = 0x80;
 
 #[derive(Debug, thiserror::Error)]
 pub enum ProtoError {
