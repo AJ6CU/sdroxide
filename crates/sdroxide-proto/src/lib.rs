@@ -3854,7 +3854,7 @@ mod tests {
         // v296: the SSTV clock layer (`TextLayer::clock`) appended at the tail
         // of a `Composer` layer, which rides the picture preset messages.
         // v300: the theme-from-a-file at the tail of `ClientScreen`.
-        assert_eq!((PROTO_VERSION, VERSION_BYTE), (307, 0x7F));
+        assert_eq!((PROTO_VERSION, VERSION_BYTE), (308, 0x80));
         // v297: the strip height at the tail of `ClientScreen`, and it comes
         // back as sent — with, since v300, the theme file's name and text.
         let screen_text = "name = \"Vending machines\"\n".to_string();
@@ -3937,7 +3937,7 @@ mod tests {
             }
             other => panic!("the answer did not round-trip: {other:?}"),
         }
-        assert_eq!((PROTO_VERSION, VERSION_BYTE), (307, 0x7F));
+        assert_eq!((PROTO_VERSION, VERSION_BYTE), (308, 0x80));
     }
 
     /// v301: the desk microphone and the pedal (issue #636) ride the wire, and
@@ -3988,7 +3988,7 @@ mod tests {
         let back: sdroxide_types::StationConfig =
             postcard::from_bytes(&postcard::to_allocvec(&station).unwrap()).unwrap();
         assert_eq!(back.ptt_inputs, cfg);
-        assert_eq!((PROTO_VERSION, VERSION_BYTE), (307, 0x7F));
+        assert_eq!((PROTO_VERSION, VERSION_BYTE), (308, 0x80));
     }
 
     /// v302: the browser's microphone and pedal are kept on the server, and their
@@ -4013,7 +4013,7 @@ mod tests {
         assert_eq!(decode::<ServerMsg>(&bytes).unwrap(), down);
         let prev = ServerMsg::PttInputsStatus(Box::default());
         assert_eq!(bytes[1], encode(&prev).unwrap()[1] + 1, "OperatorPtt must be last");
-        assert_eq!((PROTO_VERSION, VERSION_BYTE), (307, 0x7F));
+        assert_eq!((PROTO_VERSION, VERSION_BYTE), (308, 0x80));
     }
 
     /// v286: the QRZ card rides `CallsignResult` — photo, age and all.
@@ -4035,7 +4035,7 @@ mod tests {
             ServerMsg::CallsignResult(back) => assert_eq!(back, info),
             other => panic!("the card did not round-trip: {other:?}"),
         }
-        assert_eq!((PROTO_VERSION, VERSION_BYTE), (307, 0x7F));
+        assert_eq!((PROTO_VERSION, VERSION_BYTE), (308, 0x80));
     }
 
     /// The VOR read-out rides the wire whole, locked or not, and the message is
@@ -4164,9 +4164,10 @@ mod tests {
         // line, so `main` was red until here — the pins below it were still at
         // 304/0x7C for the same reason.
         // 917 since `PerseusConfig` gained its `dither` and `preamp` (306 → 307).
+        // 940 since `PlutoConfig` gained its `aux` block (307 → 308).
         assert_eq!(
             (radio.len(), fnv1a(&radio)),
-            (917, 685_597_617_676_611_213),
+            (940, 6_897_324_727_603_100_152),
             "RadioConfig's wire layout shifted — append fields, never insert them"
         );
         // 316 since the two Dynamic DNS fields were appended at the end
@@ -5195,14 +5196,14 @@ mod tests {
         let ServerMsg::Ft8Status(s) = back else { panic!("not a status") };
         assert!(!s.config.wefax_auto_slant);
         assert_eq!(s.config.wefax_slant_ppm, -37.5);
-        assert_eq!((PROTO_VERSION, VERSION_BYTE), (307, 0x7F));
+        assert_eq!((PROTO_VERSION, VERSION_BYTE), (308, 0x80));
     }
 
     /// v289: the satellite lock's CTCSS tone rides the end of `SatLockConfig`,
     /// and the rig's own keying the end of `TxState`; the version is pinned.
     #[test]
     fn the_sat_lock_tone_and_the_rig_keyed_flag_round_trip() {
-        assert_eq!((PROTO_VERSION, VERSION_BYTE), (307, 0x7F));
+        assert_eq!((PROTO_VERSION, VERSION_BYTE), (308, 0x80));
         let cfg = sdroxide_types::SatLockConfig {
             norad_id: 25544,
             ctcss_hz: Some(67.0),
